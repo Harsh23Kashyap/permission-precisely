@@ -1,0 +1,11 @@
+# Permission provenance: first finite semantic census
+
+This compares conventions; it does not establish that the released classifier violates its intended convention. The authors explicitly document the behavior being exercised. It is not an empirical privacy benchmark, a full-paper reproduction, or a newly discovered polarity bug.
+
+The unchanged pinned classifier was called on every one of its 24 force spellings plus three unknown/empty controls, crossed with five polarity inputs: 135 authored contract cases. It returned 120 definite labels. Under the prospectively specified minimal-permission model, 77 of those were not entailed by the norm metadata alone; the provenance wrapper retained 43 definite labels and surfaced the other 77 for review. This loss of coverage is the price of the explicit alternative semantics, not an observed improvement in human privacy judgments.
+
+For explicit performing polarity, all 24 definite labels were retained. For explicit refraining, 19 were retained and five permission synonyms were unresolved: permission to refrain leaves disclosure unspecified in the minimal model, whereas the source intentionally labels disclosure appropriate. The other 72 differences are 24 source decisions for each of missing, empty, and unknown polarity. The source already warns that missing polarity must be backfilled before trusting gold. Thus the main value is an inspectable provenance check, not novelty in detecting the documented fallback.
+
+All 135 cases passed an independent checker using explicit allowed-world sets, a separately stated Cartesian input list and source-hash verification. Counts weight force spellings equally; synonyms do not represent independent normative situations. The canonical five-force results and alias groups should remain separately visible in the application. No confidence intervals or real-data prevalence estimates are warranted.
+
+Application in progress: a review desk to compare the released convention with explicit assumptions, inspect countermodels, combine user-entered constraints and export receipts. No model training, no inference on real documents, no clinical/legal certification, and no evidence of improved LLM privacy behavior.

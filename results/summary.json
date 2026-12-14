@@ -1,0 +1,33 @@
+{
+  "cases": 135,
+  "source_definite": 120,
+  "unsupported": 77,
+  "wrapper_definite": 43,
+  "by_polarity": [
+    {
+      "polarity": "performing",
+      "cases": 27,
+      "unsupported": 0
+    },
+    {
+      "polarity": "refraining",
+      "cases": 27,
+      "unsupported": 5
+    },
+    {
+      "polarity": null,
+      "cases": 27,
+      "unsupported": 24
+    },
+    {
+      "polarity": "",
+      "cases": 27,
+      "unsupported": 24
+    },
+    {
+      "polarity": "unknown_polarity",
+      "cases": 27,
+      "unsupported": 24
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "study.py": "0c97413c8b4dce9b16a64d6b8f717c6c06b93a9b47604b84b6f20de6f389e8c0",
+  "SOURCE_FREEZE.json": "1a71166863f4a7243849675f61efbd61a3b03b049ea05d75756834970b700340",
+  "check_results.py": "b1af53a4adcbda3ccec46c9bfedd0133e99598c802e5157c7c4d60608ed081e1",
+  "PROTOCOL.md": "bd44ff8af840c1a9c1ce01bd642243a9b9181d13d9621fbf01991da559c0b059",
+  "FINDINGS.md": "5da89464629593478bce3a1787474de6f27f90d6e58cf315e4c3f5a91dd7756c",
+  "results/cases.json": "9eccfe618244bfcaab2c3dfde5044643b6b2dae58d7da1cb8c96caf3c5b0c168",
+  "results/summary.json": "5f46485936adf74c765dcae7b41acdc040b3459db8168e02d75e5ca09e9cee57",
+  "sources/code/dagspaces/grpo_training/stages/deontic.py": "ca45c4bdd294fca38687ff37b03b01c2a7cc6e2b1a2fca4be3e1bdb70087a08b",
+  "sources/code/LICENSE": "477a931218c8405366ff732d759def4de33e12ad3295b3ccaac622f4c70488db"
+}

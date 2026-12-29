@@ -30,7 +30,7 @@ function model() {
 }
 function stop() {clearInterval(timer);timer=null;$('#play').textContent='Explain the worlds';$('#play').setAttribute('aria-pressed','false');document.querySelectorAll('.world').forEach(el=>el.classList.remove('current'));}
 function render() {
-  stop();worldIndex=-1;$('#explain-status').textContent='';const m=model();$('#sentence').textContent=describe(current());
+  stop();worldIndex=-1;$('#explain-status').textContent='';$('#feedback').textContent='';const m=model();$('#sentence').textContent=describe(current());
   $('#released').textContent=source(current()) || 'Unscored';$('#verdict').textContent=m.verdict[0].toUpperCase()+m.verdict.slice(1);
   $('#worlds').replaceChildren(...worlds.map(([d,r],i)=>{
     const el=document.createElement('div');const active=m.permitted.some(w=>w[0]===d&&w[1]===r);el.className='world'+(active?' active':'');
@@ -43,7 +43,7 @@ function render() {
 $('#force').onchange=render;$('#polarity').onchange=render;
 $('#add').onclick=()=>{extras.push({...current()});render();};$('#clear').onclick=()=>{extras=[];render();};
 $('#reset').onclick=()=>{extras=[];$('#force').value='permitted';$('#polarity').value='refraining';render();};
-$('#theme').onclick=()=>{const dark=document.body.classList.toggle('dark');$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').textContent=dark?'Light view':'Dark view';};
+$('#theme').onclick=()=>{const dark=document.body.classList.toggle('dark');$('#theme').setAttribute('aria-pressed',String(dark));};
 function nextWorld() {
   const nodes=[...document.querySelectorAll('.world')];
   worldIndex=(worldIndex+1)%nodes.length;
@@ -61,9 +61,11 @@ $('#play').onclick=()=>{
   timer=setInterval(()=>{if(steps===4){stop();return;}nextWorld();steps++;},1000);
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)stop();});
+$('.controls').addEventListener('focusin',stop);
 new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe($('#worlds'));
 $('#export').onclick=()=>{const m=model();const receipt={application:'Permission, Precisely',scope:'User-authored permission contract; no real document analyzed',source_commit:'0ef1c21b0ed1ed7a4fbfe04890ec72205532112e',selected_norm:current(),additional_constraints:extras,source_selected_norm_label:source(current()),explicit_model:m,limitations:'Alternative formal convention; not a privacy, legal or human-judgment certification'};const u=URL.createObjectURL(new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='permission-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('#feedback').textContent='Receipt prepared for download.';};
 function ledger(){const f=$('#filter').value;$('#ledger').replaceChildren(...cases.filter(r=>f==='all'||(f==='unsupported'?r.unsupported:r.wrapper!==null)).map(r=>{const tr=document.createElement('tr');for(const v of [r.force===null?'null':r.force===''?'empty string':r.force,r.polarity===null?'null':r.polarity===''?'empty string':r.polarity,r.original||'unscored',r.entailed]){const td=document.createElement('td');td.textContent=v;tr.append(td);}return tr;}));}
-async function load(){try{$('#retry').hidden=true;$('#load-status').textContent='Loading saved results…';const r=await fetch('study.json');if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(data.cases.length!==135)throw Error('Incomplete saved census');cases=data.cases;$('#bars').replaceChildren(...data.summary.by_polarity.map(row=>{const el=document.createElement('div');el.className='bar-row';const label=document.createElement('span');label.textContent=row.polarity===null?'Missing polarity':row.polarity===''?'Empty polarity':row.polarity;const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=`${100*row.unsupported/row.cases}%`;track.append(fill);const count=document.createElement('span');count.textContent=`${row.unsupported}/${row.cases} unresolved`;el.append(label,track,count);return el;}));$('#load-status').textContent='Saved results loaded. All 135 cases available.';$('#census').hidden=false;ledger();}catch(e){$('#census').hidden=true;$('#load-status').textContent='Saved census unavailable. The local permission desk still works. Retry to load evidence.';$('#retry').hidden=false;}}
+async function load(){cases=[];$('#census').hidden=true;try{$('#retry').hidden=true;$('#load-status').textContent='Loading saved results…';const r=await fetch('study.json');if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(data.cases.length!==135)throw Error('Incomplete saved census');cases=data.cases;$('#bars').replaceChildren(...data.summary.by_polarity.map(row=>{const el=document.createElement('div');el.className='bar-row';const label=document.createElement('span');label.textContent=row.polarity===null?'Missing polarity':row.polarity===''?'Empty polarity':row.polarity;const track=document.createElement('div');track.className='bar-track';const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=`${100*row.unsupported/row.cases}%`;track.append(fill);const count=document.createElement('span');count.textContent=`${row.unsupported}/${row.cases} unresolved`;el.append(label,track,count);return el;}));$('#load-status').textContent='Saved results loaded. All 135 cases available.';$('#census').hidden=false;ledger();}catch(e){$('#census').hidden=true;$('#load-status').textContent='Saved census unavailable. The local permission desk still works. Retry to load evidence.';$('#retry').hidden=false;}}
 $('#retry').onclick=load;$('#filter').onchange=ledger;render();load();
 export {allowed,source,model};
